@@ -28,6 +28,7 @@ if (form && loadedInput) {
       }
 
       form.reset();
+      loadedInput.value = Date.now().toString();
       statusEl.textContent = "Thanks, we'll be in touch within one business day.";
       statusEl.classList.add('form-status--success');
     } catch (error) {
