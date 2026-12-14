@@ -15,6 +15,18 @@ if (form && loadedInput) {
 
     const data = Object.fromEntries(new FormData(form));
 
+    const honeypot = document.getElementById('website').value;
+    const tooFast = Date.now() - Number(loadedInput.value) < 3000;
+
+    if (honeypot || tooFast) {
+      form.reset();
+      loadedInput.value = Date.now().toString();
+      statusEl.textContent = "Thanks, we'll be in touch within one business day.";
+      statusEl.classList.add('form-status--success');
+      button.disabled = false;
+      return;
+    }
+
     try {
       const response = await fetch('/contact', {
         method: 'POST',
