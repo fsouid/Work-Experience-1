@@ -735,6 +735,13 @@ img {
   margin: 0;
 }
 
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Footer */
 
 .site-footer {
